@@ -2,35 +2,23 @@ fetch('data/pricing.json').then(r => r.json()).then(data => {
   const photoGrid = document.querySelector('[data-grid="photo"]');
   const faqSlot = document.querySelector('[data-faq]');
   const disc = data.discount || 0;
-  let language = window.SiteI18n ? SiteI18n.getLanguage() : 'ru';
+  let language = window.SiteI18n ? SiteI18n.getLanguage() : 'en';
 
   if (window.SiteI18n) SiteI18n.onChange(nextLanguage => {
     language = nextLanguage;
     render();
   });
 
-  // ── price helpers ────────────────────────────────────────────────
-  function discountedPrice(rubStr) {
-    const num = parseInt(rubStr.replace(/\D/g, ''));
-    const sale = Math.round(num * (1 - disc) / 100) * 100;
-    return rubStr.replace(/[\d\s ]*\d/, sale.toLocaleString('ru-RU'));
-  }
-
   function translated(card) {
-    return language === 'ru' ? card : (card.translations?.[language] || card);
+    return card.translations?.[language] || card;
   }
 
   function priceHTML(card) {
     const text = translated(card);
-    const price = language === 'ru' ? card.priceRub : (text.priceEur || card.priceEur || card.priceRub);
+    const price = text.priceEur || card.priceEur;
     const unitValue = text.priceUnit ?? card.priceUnit;
     const unit = unitValue ? `<span class="pricing-price-unit">${unitValue}</span>` : '';
-    if (!disc || language !== 'ru') return `<span class="pricing-price">${price}${unit}</span>`;
-    return `
-      <span class="pricing-price">
-        <span class="price-old">${price}</span>
-        <span class="price-sale">${discountedPrice(price)}${unit}</span>
-      </span>`;
+    return `<span class="pricing-price">${price}${unit}</span>`;
   }
 
   // ── photo card ───────────────────────────────────────────────────
@@ -70,7 +58,7 @@ fetch('data/pricing.json').then(r => r.json()).then(data => {
         </details>`);
     });
     let note = document.querySelector('.pricing-note');
-    const noteText = language === 'ru' ? data.note : (data.translations?.[language]?.note || data.note);
+    const noteText = data.translations?.[language]?.note || data.note;
     if (noteText) {
       if (!note) {
         note = document.createElement('p');

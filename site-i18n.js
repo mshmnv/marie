@@ -1,23 +1,5 @@
 (() => {
   const translations = {
-    ru: {
-      nav: { work: 'РАБОТЫ', prices: 'ЦЕНЫ', about: 'ОБО МНЕ' },
-      languageLabel: 'Выбрать язык',
-      pageTitles: { home: 'MARIE — Портфолио', about: 'MARIE — Обо мне', pricing: 'MARIE — Съёмка' },
-      home: {
-        quote: 'я снимаю то, что исчезает за секунду. не постановочное, а живое, случайное, настоящее. для меня красота всегда была немного незапланированной.',
-        cta: 'СНИМЕМ?',
-        tagline: 'живые кадры, без постановки,\nтолько настоящие моменты',
-        contact: 'написать мне →'
-      },
-      pricing: {
-        lead: 'Снимаю людей такими, какие они есть —\nбез постановки и напряжения.\nТолько живые кадры.',
-        tags: 'женский портрет · модельные тесты · контент для брендов',
-        photo: 'ФОТО', faqTitle: 'ВОПРОСЫ', howTitle: 'КАК ЭТО РАБОТАЕТ',
-        step1: 'Пишешь мне', step2: 'Обсуждаем идею и локацию', step3: 'Снимаем', step4: 'Получаешь готовые файлы',
-        cta: 'написать мне'
-      }
-    },
     en: {
       nav: { work: 'WORK', prices: 'PRICES', about: 'ABOUT' },
       languageLabel: 'Choose language',
@@ -71,9 +53,7 @@
   }
 
   function languageForCountry(code) {
-    if (code === 'RU') return 'ru';
-    if (code === 'ES') return 'es';
-    return 'en';
+    return code === 'ES' ? 'es' : 'en';
   }
 
   function detectLanguageByCountry() {
@@ -92,7 +72,7 @@
     fetch('https://ipwho.is/', { signal: controller.signal, cache: 'force-cache' })
       .then(response => response.ok ? response.json() : null)
       .then(data => {
-        if (readSavedLanguage() || !data?.success || !supported.includes(languageForCountry(data.country_code))) return;
+        if (readSavedLanguage() || !data?.success) return;
         language = languageForCountry(data.country_code);
         try { sessionStorage.setItem(locationCacheKey, JSON.stringify({ language, at: Date.now() })); } catch (_) { /* Keep the selection for this page. */ }
         applyStaticTranslations();
@@ -102,7 +82,7 @@
       .finally(() => clearTimeout(timeout));
   }
 
-  let language = readSavedLanguage() || 'ru';
+  let language = readSavedLanguage() || 'en';
 
   function applyStaticTranslations() {
     const pack = translations[language];

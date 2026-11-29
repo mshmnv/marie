@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,7 +29,6 @@
       <a href="pricing.html" data-i18n="nav.prices">PRICES</a>
       <a href="about.html" class="active" data-i18n="nav.about">ABOUT</a>
       <div class="language-switcher" role="group" aria-label="Choose language">
-        <button type="button" data-lang="ru" aria-label="Русский">RU</button>
         <button type="button" data-lang="en" aria-label="English">EN</button>
         <button type="button" data-lang="es" aria-label="Español">ES</button>
       </div>
@@ -61,8 +60,8 @@
     fetch('data/about.json').then(r => r.json()).then(data => {
       const bio = document.getElementById('about-bio');
       function renderBio() {
-        const lang = window.SiteI18n ? SiteI18n.getLanguage() : 'ru';
-        const lines = data.bio[lang] || data.bio.ru;
+        const lang = window.SiteI18n ? SiteI18n.getLanguage() : 'en';
+        const lines = data.bio[lang] || data.bio.en;
         bio.replaceChildren();
         lines.forEach((line, index) => {
           if (index) bio.appendChild(document.createElement('br'));
