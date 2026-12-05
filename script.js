@@ -190,18 +190,14 @@ function closeLightbox() {
 }
 
 function showPrev() {
-  const shoot = photos[currentIndex].shoot || 'other';
-  const items = photos.map((photo, index) => ({ photo, index })).filter(entry => (entry.photo.shoot || 'other') === shoot);
-  const local = items.findIndex(entry => entry.index === currentIndex);
-  currentIndex = items[(local - 1 + items.length) % items.length].index;
+  if (!photos.length) return;
+  currentIndex = (currentIndex - 1 + photos.length) % photos.length;
   updateLightbox(currentIndex);
 }
 
 function showNext() {
-  const shoot = photos[currentIndex].shoot || 'other';
-  const items = photos.map((photo, index) => ({ photo, index })).filter(entry => (entry.photo.shoot || 'other') === shoot);
-  const local = items.findIndex(entry => entry.index === currentIndex);
-  currentIndex = items[(local + 1) % items.length].index;
+  if (!photos.length) return;
+  currentIndex = (currentIndex + 1) % photos.length;
   updateLightbox(currentIndex);
 }
 
