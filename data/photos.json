@@ -1,5 +1,11 @@
 [
   {
+    "src": "./12_2026_stylish/hero_01.webp",
+    "shoot": "hero",
+    "width": 1080,
+    "height": 1350
+  },
+  {
     "src": "./11_2026_stylish/optimized/DSC01564.webp",
     "shoot": "stylish",
     "width": 1080,
