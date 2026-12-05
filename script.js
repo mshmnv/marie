@@ -43,7 +43,7 @@ let photos = [];
 
 // ── Build gallery ─────────────────────────────────────────────
 const grid = document.getElementById('gallery');
-const shootOrder = ['stylish', 'mk-roses', 'ballet', 'bali'];
+const shootOrder = ['stylish', 'mk-roses', 'ballet', 'bali', 'feathers'];
 let initialImagesToLoad = 2;
 
 const observer = new IntersectionObserver((entries) => {
