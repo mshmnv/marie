@@ -1,29 +1,5 @@
 [
   {
-    "src": "./12_2026_feathers/optimized/feather_01.webp",
-    "shoot": "feathers",
-    "width": 1080,
-    "height": 1350
-  },
-  {
-    "src": "./12_2026_feathers/optimized/feather_02.webp",
-    "shoot": "feathers",
-    "width": 1080,
-    "height": 1350
-  },
-  {
-    "src": "./12_2026_feathers/optimized/feather_03.webp",
-    "shoot": "feathers",
-    "width": 1080,
-    "height": 1350
-  },
-  {
-    "src": "./12_2026_feathers/optimized/feather_04.webp",
-    "shoot": "feathers",
-    "width": 1080,
-    "height": 1350
-  },
-  {
     "src": "./11_2026_stylish/optimized/DSC01564.webp",
     "shoot": "stylish",
     "width": 1080,
@@ -154,5 +130,29 @@
     "shoot": "bali",
     "width": 1080,
     "height": 1351
+  },
+  {
+    "src": "./12_2026_feathers/optimized/feather_01.webp",
+    "shoot": "feathers",
+    "width": 1080,
+    "height": 1350
+  },
+  {
+    "src": "./12_2026_feathers/optimized/feather_02.webp",
+    "shoot": "feathers",
+    "width": 1080,
+    "height": 1350
+  },
+  {
+    "src": "./12_2026_feathers/optimized/feather_03.webp",
+    "shoot": "feathers",
+    "width": 1080,
+    "height": 1350
+  },
+  {
+    "src": "./12_2026_feathers/optimized/feather_04.webp",
+    "shoot": "feathers",
+    "width": 1080,
+    "height": 1350
   }
 ]
