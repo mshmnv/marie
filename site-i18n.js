@@ -4,7 +4,7 @@
       nav: { work: 'WORK', photo: 'PHOTOGRAPHY', video: 'VIDEO', prices: 'PRICES', about: 'ABOUT' },
       languageLabel: 'Choose language',
       pageTitles: { home: 'MARIE — Photography', video: 'MARIE — Video', about: 'MARIE — About', pricing: 'MARIE — Photoshoots' },
-      video: {"title":"VIDEO","featured":"Featured film","coming":"Showreel coming soon","social":"SOCIAL MEDIA","cinematic":"CINEMATIC FILMS","lifestyle":"LIFESTYLE & TRAVEL","empty":"More films coming soon.","cta":"LET’S CREATE?","tagline":"From concept to final cut.","contact":"get in touch →","close":"Close video","watch":"Watch on Vimeo","play":"Play"},
+      video: {"title":"VIDEO","featured":"Featured film","coming":"Showreel coming soon","social":"SOCIAL MEDIA","cinematic":"CINEMATIC FILMS","lifestyle":"YOUTUBE & LIFESTYLE","empty":"More films coming soon.","cta":"LET’S CREATE?","tagline":"From concept to final cut.","contact":"get in touch →","close":"Close video","watch":"Watch on Vimeo","play":"Play"},
       home: {
         quote: 'I shoot what disappears in a second. Not staged, but alive, accidental, real. To me, beauty has always been a little unplanned.',
         cta: 'LET’S SHOOT?',
@@ -23,7 +23,7 @@
       nav: { work: 'TRABAJO', photo: 'FOTOGRAFÍA', video: 'VÍDEO', prices: 'PRECIOS', about: 'SOBRE MÍ' },
       languageLabel: 'Elegir idioma',
       pageTitles: { home: 'MARIE — Fotografía', video: 'MARIE — Vídeo', about: 'MARIE — Sobre mí', pricing: 'MARIE — Sesiones' },
-      video: {"title":"VÍDEO","featured":"Película destacada","coming":"Showreel próximamente","social":"REDES SOCIALES","cinematic":"CINE","lifestyle":"ESTILO DE VIDA Y VIAJES","empty":"Próximamente, más vídeos.","cta":"¿CREAMOS ALGO?","tagline":"Del concepto al montaje final.","contact":"escríbeme →","close":"Cerrar vídeo","watch":"Ver en Vimeo","play":"Reproducir"},
+      video: {"title":"VÍDEO","featured":"Película destacada","coming":"Showreel próximamente","social":"REDES SOCIALES","cinematic":"CINE","lifestyle":"YOUTUBE Y ESTILO DE VIDA","empty":"Próximamente, más vídeos.","cta":"¿CREAMOS ALGO?","tagline":"Del concepto al montaje final.","contact":"escríbeme →","close":"Cerrar vídeo","watch":"Ver en Vimeo","play":"Reproducir"},
       home: {
         quote: 'Fotografío lo que desaparece en un segundo. Nada posado: vivo, espontáneo, real. Para mí, la belleza siempre ha sido un poco imprevisible.',
         cta: '¿HACEMOS FOTOS?',
