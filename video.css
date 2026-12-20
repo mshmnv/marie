@@ -46,3 +46,8 @@
 .motion-external:hover {color:var(--red);}
 @media(max-width:700px){.motion-content{padding:28px 4% 44px}.motion-heading{margin-bottom:16px}.motion-jump{gap:10px 14px;padding-top:24px}.motion-jump a:not(:last-child)::after{margin-left:14px}.motion-grid-vertical{grid-template-columns:repeat(2,minmax(0,1fr))}.motion-grid{row-gap:20px}.motion-grid:not(.motion-grid-vertical){grid-template-columns:1fr}.motion-section{scroll-margin-top:150px;margin-top:30px}.motion-thumb{clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}.motion-grid-vertical .motion-thumb{clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}.motion-feature-caption{font-size:10px}.motion-heading{font-size:76px}}
 @media(prefers-reduced-motion:reduce){.motion-thumb img,.motion-play{transition:none}html{scroll-behavior:auto}}
+
+/* Keep the featured video slightly narrower on desktop; mobile is unchanged. */
+@media (min-width: 901px) {
+  .motion-feature { width: 84%; max-width: 1120px; margin-inline: auto; }
+}
