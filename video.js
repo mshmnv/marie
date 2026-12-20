@@ -71,6 +71,41 @@
     }
     return figure;
   }
+  function setupGallery(grid) {
+    const controls = document.createElement('div');
+    controls.className = 'motion-scroll-controls';
+    controls.hidden = true;
+    const prev = document.createElement('button');
+    const next = document.createElement('button');
+    prev.type = next.type = 'button';
+    prev.textContent = '←';
+    next.textContent = '→';
+    const labels = () => {
+      const es = window.SiteI18n?.getLanguage() === 'es';
+      prev.setAttribute('aria-label', es ? 'Vídeos anteriores' : 'Previous videos');
+      next.setAttribute('aria-label', es ? 'Más vídeos' : 'More videos');
+    };
+    labels();
+    controls.append(prev, next);
+    grid.before(controls);
+    function update() {
+      const max = grid.scrollWidth - grid.clientWidth;
+      controls.hidden = max <= 2;
+      prev.disabled = grid.scrollLeft <= 2;
+      next.disabled = grid.scrollLeft >= max - 2;
+    }
+    function scroll(direction) {
+      const width = grid.firstElementChild?.getBoundingClientRect().width || grid.clientWidth;
+      grid.scrollBy({left: direction * width, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
+    prev.addEventListener('click', () => scroll(-1));
+    next.addEventListener('click', () => scroll(1));
+    grid.addEventListener('scroll', update, {passive:true});
+    const observer = new ResizeObserver(update);
+    observer.observe(grid);
+    window.SiteI18n?.onChange(labels);
+    update();
+  }
   fetch('/data/videos.json').then(response => {if(!response.ok) throw new Error('Video data unavailable'); return response.json();}).then(data => {
     projects = data.projects || [];
     const featured = data.showreel || projects.find(project => project.id === data.featured);
@@ -82,6 +117,7 @@
     document.querySelectorAll('[data-category]').forEach(grid => {
       const items = projects.filter(project => project.category === grid.dataset.category);
       grid.replaceChildren(...items.map(project => card(project)));
+      setupGallery(grid);
       const empty = grid.parentElement.querySelector('.motion-empty');
       if (empty) empty.hidden = items.length > 0;
     });
