@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/photo",
+      "destination": "/"
+    },
+    {
+      "source": "/prices",
+      "destination": "/pricing"
+    }
+  ]
+}

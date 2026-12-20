@@ -598,3 +598,13 @@ nav.scrolled {
   #lb-prev, #lb-next { font-size: 22px; padding: 28px 12px; }
   #lb-img { max-width: 96vw; max-height: 86vh; }
 }
+
+/* Shared navigation: four sections, including on narrow screens. */
+@media (max-width: 620px) {
+  #main-nav { flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 14px 5% 10px; }
+  #main-nav .nav-left { flex: 0 0 100%; }
+  #main-nav .nav-links { width: 100%; flex: 1 1 100%; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+  #main-nav .nav-links > a { display: inline-flex; align-items: center; min-height: 32px; font-size: 9px; }
+  #main-nav .language-switcher { padding-left: 4px; }
+  #main-nav .language-switcher button { min-width: 25px; min-height: 32px; }
+}

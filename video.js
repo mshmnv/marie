@@ -1,0 +1,72 @@
+(() => {
+  const dialog = document.querySelector('#motion-dialog');
+  const iframe = dialog.querySelector('iframe');
+  const close = dialog.querySelector('.motion-close');
+  const external = dialog.querySelector('.motion-external');
+  let lastTrigger;
+  let projects = [];
+  const pack = () => window.SiteI18n?.getPack()?.video || {};
+  function play(project, trigger) {
+    lastTrigger = trigger;
+    dialog.classList.toggle('vertical', project.aspect === '9:16');
+    iframe.title = project.title;
+    iframe.src = 'https://player.vimeo.com/video/' + encodeURIComponent(project.id) + '?autoplay=1&title=0&byline=0&portrait=0';
+    external.href = 'https://vimeo.com/' + encodeURIComponent(project.id);
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+    close.focus();
+  }
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    iframe.removeAttribute('src');
+    document.body.style.overflow = '';
+    lastTrigger?.focus();
+  });
+  function card(project, hero=false) {
+    const figure = document.createElement('figure');
+    figure.className = 'motion-card' + (hero ? ' motion-hero' : '');
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'motion-thumb';
+    button.dataset.title = project.title;
+    button.setAttribute('aria-label', (pack().play || 'Play') + ': ' + project.title);
+    const img = document.createElement('img');
+    img.src = project.poster; img.alt = ''; img.loading = hero ? 'eager' : 'lazy'; img.decoding = 'async';
+    const icon = document.createElement('span'); icon.className = 'motion-play'; icon.setAttribute('aria-hidden','true');
+    button.append(img, icon);
+    button.addEventListener('click', () => play(project, button));
+    figure.append(button);
+    if (!hero) {
+      const caption = document.createElement('figcaption');
+      caption.className = 'motion-caption';
+      caption.append(document.createTextNode(project.title));
+      if (project.duration) {
+        const duration = document.createElement('span');
+        duration.textContent = Math.floor(project.duration/60) + ':' + String(project.duration%60).padStart(2,'0');
+        caption.append(duration);
+      }
+      figure.append(caption);
+    }
+    return figure;
+  }
+  fetch('/data/videos.json').then(response => {if(!response.ok) throw new Error('Video data unavailable'); return response.json();}).then(data => {
+    projects = data.projects || [];
+    const featured = data.showreel || projects.find(project => project.id === data.featured);
+    if (featured) {
+      document.querySelector('#motion-hero').replaceChildren(card(featured,true));
+      document.querySelector('#feature-title').textContent = featured.title;
+      if (data.showreel) document.querySelector('#showreel-status').hidden = true;
+    }
+    document.querySelectorAll('[data-category]').forEach(grid => {
+      const items = projects.filter(project => project.category === grid.dataset.category);
+      grid.replaceChildren(...items.map(project => card(project)));
+      const empty = grid.parentElement.querySelector('.motion-empty');
+      if (empty) empty.hidden = items.length > 0;
+    });
+  }).catch(error => {console.error(error); document.querySelector('#motion-hero').textContent = 'Videos unavailable. Please try again later.';});
+  window.SiteI18n?.onChange(() => {
+    close.setAttribute('aria-label',pack().close || 'Close video');
+    document.querySelectorAll('.motion-thumb').forEach(button => button.setAttribute('aria-label',(pack().play || 'Play') + ': ' + button.dataset.title));
+  });
+  document.addEventListener('scroll', () => document.querySelector('#main-nav').classList.toggle('scrolled',window.scrollY > 30),{passive:true});
+})();

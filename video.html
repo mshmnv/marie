@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cinematic video, social media content and lifestyle films by Marie Minaeva.">
+  <title>MARIE — Video</title>
+  <link rel="icon" href="/icons/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/video.css">
+</head>
+<body data-page="video" class="video-page">
+<nav id="main-nav">
+    <div class="nav-left">
+      <span class="nav-sub">prod by</span>
+      <a href="/" class="nav-logo">MARIE</a>
+    </div>
+    <div class="nav-links">
+      <a href="/photo" data-i18n="nav.photo">PHOTOGRAPHY</a>
+      <a href="/video" class="active" aria-current="page" data-i18n="nav.video">VIDEO</a>
+      <a href="/prices" data-i18n="nav.prices">PRICES</a>
+      <a href="/about" data-i18n="nav.about">ABOUT</a>
+      <div class="language-switcher" role="group" aria-label="Choose language">
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="es" aria-label="Español">ES</button>
+      </div>
+    </div>
+  </nav>
+<main class="motion-content">
+  <h1 class="motion-heading" data-i18n="video.title">VIDEO</h1>
+  <section class="motion-feature" aria-label="Featured video">
+    <div id="motion-hero"></div>
+    <div class="motion-feature-caption"><span data-i18n="video.featured">Featured film</span><span id="feature-title"></span><span id="showreel-status" data-i18n="video.coming">Showreel coming soon</span></div>
+  </section>
+  <div class="motion-jump" aria-label="Video categories">
+    <a href="#social-media" data-i18n="video.social">SOCIAL MEDIA</a>
+    <a href="#cinematic-films" data-i18n="video.cinematic">CINEMATIC FILMS</a>
+    <a href="#lifestyle-travel" data-i18n="video.lifestyle">LIFESTYLE &amp; TRAVEL</a>
+  </div>
+  <section class="motion-section" id="social-media">
+    <h2 data-i18n="video.social">SOCIAL MEDIA</h2>
+    <div class="motion-grid motion-grid-vertical" data-category="social-media"></div>
+  </section>
+  <section class="motion-section" id="cinematic-films">
+    <h2 data-i18n="video.cinematic">CINEMATIC FILMS</h2>
+    <div class="motion-grid" data-category="cinematic-films"></div>
+  </section>
+  <section class="motion-section" id="lifestyle-travel">
+    <h2 data-i18n="video.lifestyle">LIFESTYLE &amp; TRAVEL</h2>
+    <div class="motion-grid" data-category="lifestyle-travel"></div>
+    <p class="motion-empty" data-i18n="video.empty">More films coming soon.</p>
+  </section>
+</main>
+<div class="cta-section">
+  <div class="cta-big" data-i18n="video.cta">LET’S CREATE?</div>
+  <div class="cta-right">
+    <p class="cta-tagline" data-i18n="video.tagline">From concept to final cut.</p>
+    <a href="https://t.me/miinaeva" class="cta-btn" target="_blank" rel="noopener" data-i18n="video.contact">get in touch →</a>
+  </div>
+</div>
+<footer class="site-footer">
+    <div class="site-footer-name">MARIE</div>
+    <div class="site-footer-links">
+      <a href="mailto:minaevamarie@gmail.com">minaevamarie@gmail.com</a>
+      <a href="https://www.instagram.com/miinaeva/" target="_blank" rel="noopener">@miinaeva</a>
+    </div>
+  </footer>
+<dialog id="motion-dialog" class="motion-dialog" aria-label="Video player">
+  <button class="motion-close" type="button" aria-label="Close video">×</button>
+  <div class="dialog-frame"><iframe title="Vimeo video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <a class="motion-external" target="_blank" rel="noopener" data-i18n="video.watch">Watch on Vimeo</a>
+</dialog>
+<script src="/site-i18n.js"></script>
+<script src="/video.js"></script>
+</body>
+</html>
