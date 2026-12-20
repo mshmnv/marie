@@ -75,4 +75,58 @@
   .motion-jump a:not(:last-child)::after { margin-left:5px; }
 }
 
-@media (min-width: 901px) { #youtube-lifestyle .motion-grid { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:20px; } }
+
+/* Single-row galleries; native swipe/trackpad and desktop arrow controls. */
+.motion-section { position:relative; min-width:0; }
+.motion-grid {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  gap:0;
+  width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  scrollbar-color:#555 transparent;
+  padding-bottom:12px;
+}
+.motion-grid > .motion-card {
+  flex:0 0 50%;
+  min-width:0;
+  scroll-snap-align:start;
+}
+.motion-grid-vertical > .motion-card { flex-basis:23%; }
+#youtube-lifestyle .motion-grid > .motion-card { flex-basis:36%; }
+.motion-scroll-controls {
+  position:absolute;
+  right:0;
+  top:0;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.motion-scroll-controls[hidden] { display:none; }
+.motion-scroll-controls button {
+  border:1px solid #494949;
+  background:transparent;
+  color:var(--bg);
+  width:42px;
+  height:42px;
+  font:24px/1 'Space Grotesk',sans-serif;
+  display:grid;
+  place-items:center;
+}
+.motion-scroll-controls button:hover:not(:disabled),
+.motion-scroll-controls button:focus-visible { color:var(--red); border-color:var(--red); }
+.motion-scroll-controls button:disabled { opacity:.3; cursor:default; }
+@media (min-width:701px) {
+  .motion-section:has(.motion-scroll-controls:not([hidden])) h2 { padding-right:110px; }
+}
+@media (max-width:700px) {
+  .motion-grid > .motion-card,
+  #youtube-lifestyle .motion-grid > .motion-card { flex-basis:85%; }
+  .motion-grid-vertical > .motion-card { flex-basis:44%; }
+  .motion-scroll-controls { display:none; }
+}
