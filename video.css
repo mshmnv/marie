@@ -39,6 +39,8 @@
 .motion-caption span {font:400 10px 'Space Grotesk',sans-serif; color:#bfbab3; letter-spacing:.06em;}
 .motion-empty {border-top:1px solid #333; padding:24px 0; color:#aaa; font-size:14px;}
 .video-page .cta-section {margin-top:0; border-top:1px solid #2a2a2a;}
+.video-page .cta-section .cta-big,
+.video-page .cta-section:hover .cta-big {filter:blur(3px); transition:none;}
 .motion-dialog {position:fixed; margin:auto; inset:0; width:min(94vw,1100px); max-width:none; max-height:96vh; border:0; padding:38px 0 10px; background:transparent; color:var(--bg); overflow:visible;}
 .motion-dialog::backdrop {background:rgba(0,0,0,.96);}
 .dialog-frame {width:100%; max-height:80vh; aspect-ratio:16/9; margin:auto;}
@@ -104,23 +106,29 @@
   right:0;
   top:0;
   display:flex;
-  gap:12px;
+  gap:4px;
   align-items:center;
 }
 .motion-scroll-controls[hidden] { display:none; }
 .motion-scroll-controls button {
-  border:1px solid #494949;
+  border:0;
+  padding:0;
   background:transparent;
   color:var(--bg);
   width:42px;
   height:42px;
-  font:24px/1 'Space Grotesk',sans-serif;
+  font:400 22px/1 'Space Grotesk',sans-serif;
   display:grid;
   place-items:center;
+  transition:color .2s ease;
 }
 .motion-scroll-controls button:hover:not(:disabled),
-.motion-scroll-controls button:focus-visible { color:var(--red); border-color:var(--red); }
-.motion-scroll-controls button:disabled { opacity:.3; cursor:default; }
+.motion-scroll-controls button:focus-visible { color:var(--red); }
+.motion-scroll-controls button:focus-visible { outline:1px solid var(--red); outline-offset:-4px; }
+.motion-scroll-controls button:disabled { opacity:.25; cursor:default; }
+@media (prefers-reduced-motion:reduce) {
+  .motion-scroll-controls button { transition:none; }
+}
 @media (min-width:701px) {
   .motion-section:has(.motion-scroll-controls:not([hidden])) h2 { padding-right:110px; }
 }
