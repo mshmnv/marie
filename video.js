@@ -21,7 +21,7 @@
       iframe.title = project.title;
       const isYouTube = project.source === 'youtube';
       if (isYouTube) {
-        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(project.id) + '?autoplay=1&rel=0';
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(project.id) + '?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=en&hl=en';
         external.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(project.id);
       } else {
         iframe.src = 'https://player.vimeo.com/video/' + encodeURIComponent(project.id) + '?autoplay=1&title=0&byline=0&portrait=0';
