@@ -53,7 +53,7 @@
 /* Widescreen featured preview on desktop; playback retains original ratio. */
 @media (min-width: 901px) {
   .motion-feature { width: 100%; max-width: none; margin-inline: auto; }
-  .motion-hero .motion-thumb { aspect-ratio: 2.15 / 1; }
+  .motion-hero .motion-thumb { aspect-ratio: 2.65 / 1; }
   .motion-hero .motion-thumb img { object-position: center; }
 }
 
