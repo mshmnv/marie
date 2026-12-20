@@ -67,6 +67,30 @@
       "aspect": "5:4",
       "duration": 35,
       "poster": "https://i.vimeocdn.com/video/2240000976-ddbed8bcb5b53ee16a47f037eae8846369760c51e9cbeecbb4c398d64c46436b-d_1280?region=us"
+    },
+    {
+      "id": "U3cYi6eD2d4",
+      "title": "USA II — Sequoias & Death Valley",
+      "category": "youtube-lifestyle",
+      "aspect": "16:9",
+      "source": "youtube",
+      "poster": "https://i.ytimg.com/vi/U3cYi6eD2d4/maxresdefault.jpg"
+    },
+    {
+      "id": "yDeuv2fmcaY",
+      "title": "Thailand — Three Places to Stay",
+      "category": "youtube-lifestyle",
+      "aspect": "16:9",
+      "source": "youtube",
+      "poster": "https://i.ytimg.com/vi/yDeuv2fmcaY/maxresdefault.jpg"
+    },
+    {
+      "id": "025baNWqcTw",
+      "title": "USA III — California Road Trip",
+      "category": "youtube-lifestyle",
+      "aspect": "16:9",
+      "source": "youtube",
+      "poster": "https://i.ytimg.com/vi/025baNWqcTw/maxresdefault.jpg"
     }
   ]
 }

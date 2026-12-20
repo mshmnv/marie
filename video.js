@@ -19,8 +19,16 @@
       localVideo.setAttribute('aria-label', project.title);
     } else {
       iframe.title = project.title;
-      iframe.src = 'https://player.vimeo.com/video/' + encodeURIComponent(project.id) + '?autoplay=1&title=0&byline=0&portrait=0';
-      external.href = 'https://vimeo.com/' + encodeURIComponent(project.id);
+      const isYouTube = project.source === 'youtube';
+      if (isYouTube) {
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(project.id) + '?autoplay=1&rel=0';
+        external.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(project.id);
+      } else {
+        iframe.src = 'https://player.vimeo.com/video/' + encodeURIComponent(project.id) + '?autoplay=1&title=0&byline=0&portrait=0';
+        external.href = 'https://vimeo.com/' + encodeURIComponent(project.id);
+      }
+      external.dataset.i18n = isYouTube ? 'video.watchYouTube' : 'video.watch';
+      external.textContent = isYouTube ? (pack().watchYouTube || 'Watch on YouTube') : (pack().watch || 'Watch on Vimeo');
     }
     dialog.showModal();
     document.body.style.overflow = 'hidden';

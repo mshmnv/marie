@@ -74,3 +74,5 @@
   .motion-jump a { font-size:10px; letter-spacing:0; }
   .motion-jump a:not(:last-child)::after { margin-left:5px; }
 }
+
+@media (min-width: 901px) { #youtube-lifestyle .motion-grid { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:20px; } }
