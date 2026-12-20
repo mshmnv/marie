@@ -1,6 +1,7 @@
 (() => {
   const dialog = document.querySelector('#motion-dialog');
   const iframe = dialog.querySelector('iframe');
+  const localVideo = dialog.querySelector('#motion-local-video');
   const close = dialog.querySelector('.motion-close');
   const external = dialog.querySelector('.motion-external');
   let lastTrigger;
@@ -9,17 +10,30 @@
   function play(project, trigger) {
     lastTrigger = trigger;
     dialog.classList.toggle('vertical', project.aspect === '9:16');
-    iframe.title = project.title;
-    iframe.src = 'https://player.vimeo.com/video/' + encodeURIComponent(project.id) + '?autoplay=1&title=0&byline=0&portrait=0';
-    external.href = 'https://vimeo.com/' + encodeURIComponent(project.id);
+    const isLocal = project.source === 'local';
+    localVideo.hidden = !isLocal;
+    iframe.hidden = isLocal;
+    external.hidden = isLocal;
+    if (isLocal) {
+      localVideo.src = project.src;
+      localVideo.setAttribute('aria-label', project.title);
+    } else {
+      iframe.title = project.title;
+      iframe.src = 'https://player.vimeo.com/video/' + encodeURIComponent(project.id) + '?autoplay=1&title=0&byline=0&portrait=0';
+      external.href = 'https://vimeo.com/' + encodeURIComponent(project.id);
+    }
     dialog.showModal();
     document.body.style.overflow = 'hidden';
     close.focus();
+    if (isLocal) localVideo.play().catch(() => {});
   }
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     iframe.removeAttribute('src');
+    localVideo.pause();
+    localVideo.removeAttribute('src');
+    localVideo.load();
     document.body.style.overflow = '';
     lastTrigger?.focus();
   });

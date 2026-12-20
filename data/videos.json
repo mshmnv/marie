@@ -3,12 +3,54 @@
   "featured": "1178094648",
   "projects": [
     {
-      "id": "1178332104",
+      "id": "inspiration",
+      "title": "Inspiration",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 35,
+      "source": "local",
+      "src": "/video/social/inspiration.mp4",
+      "poster": "/video/social/inspiration.webp"
+    },
+    {
+      "id": "stas-kris",
       "title": "Stas & Kris",
       "category": "social-media",
       "aspect": "9:16",
       "duration": 12,
-      "poster": "https://i.vimeocdn.com/video/2139894492-55ef7ebd10663e4f3b96ab1a1d7c7c11226672627113cd4e5e193fcc7f6d7233-d_1280?region=us"
+      "source": "local",
+      "src": "/video/social/stas-kris.mp4",
+      "poster": "/video/social/stas-kris.webp"
+    },
+    {
+      "id": "moving",
+      "title": "Moving",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 49,
+      "source": "local",
+      "src": "/video/social/moving.mp4",
+      "poster": "/video/social/moving.webp"
+    },
+    {
+      "id": "bali",
+      "title": "About Bali",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 28,
+      "source": "local",
+      "src": "/video/social/bali.mp4",
+      "poster": "/video/social/bali.webp"
+    },
+    {
+      "id": "my-story",
+      "title": "My Story",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 43,
+      "source": "local",
+      "src": "/video/social/my-story.mp4",
+      "poster": "/video/social/my-story.webp"
     },
     {
       "id": "1178094648",

@@ -67,7 +67,7 @@
   </footer>
 <dialog id="motion-dialog" class="motion-dialog" aria-label="Video player">
   <button class="motion-close" type="button" aria-label="Close video">×</button>
-  <div class="dialog-frame"><iframe title="Vimeo video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="dialog-frame"><video id="motion-local-video" controls playsinline preload="none" hidden></video><iframe title="Vimeo video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe></div>
   <a class="motion-external" target="_blank" rel="noopener" data-i18n="video.watch">Watch on Vimeo</a>
 </dialog>
 <script src="/site-i18n.js"></script>
