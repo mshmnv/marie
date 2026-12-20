@@ -59,6 +59,14 @@
       "aspect": "16:9",
       "duration": 42,
       "poster": "https://i.vimeocdn.com/video/2139607110-427c1233d25c83584c92ad16a4295f31899c55fdf284f9a02f76a6e0ae63e1af-d_1280?region=us"
+    },
+    {
+      "id": "1256853780",
+      "title": "Scared",
+      "category": "cinematic-films",
+      "aspect": "5:4",
+      "duration": 35,
+      "poster": "https://i.vimeocdn.com/video/2240000976-ddbed8bcb5b53ee16a47f037eae8846369760c51e9cbeecbb4c398d64c46436b-d_1280?region=us"
     }
   ]
 }
