@@ -1,0 +1,22 @@
+{
+  "showreel": null,
+  "featured": "1178094648",
+  "projects": [
+    {
+      "id": "1178332104",
+      "title": "Stas & Kris",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 12,
+      "poster": "https://i.vimeocdn.com/video/2139894492-55ef7ebd10663e4f3b96ab1a1d7c7c11226672627113cd4e5e193fcc7f6d7233-d_1280?region=us"
+    },
+    {
+      "id": "1178094648",
+      "title": "Marina",
+      "category": "cinematic-films",
+      "aspect": "16:9",
+      "duration": 42,
+      "poster": "https://i.vimeocdn.com/video/2139607110-427c1233d25c83584c92ad16a4295f31899c55fdf284f9a02f76a6e0ae63e1af-d_1280?region=us"
+    }
+  ]
+}
