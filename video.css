@@ -61,3 +61,16 @@
 .dialog-frame video { width:100%; height:100%; display:block; object-fit:contain; background:#000; }
 .motion-dialog [hidden] { display:none !important; }
 @media (min-width: 901px) { .motion-grid-vertical { grid-template-columns:repeat(5,minmax(0,1fr)); row-gap:20px; } }
+
+/* Compact one-line category navigation on mobile and clean featured preview. */
+.motion-feature-caption { display:none; }
+@media (max-width: 700px) {
+  .motion-jump { flex-wrap:nowrap; gap:0 8px; justify-content:center; }
+  .motion-jump a { font-size:clamp(10px, 3.05vw, 15px); letter-spacing:.04em; white-space:nowrap; }
+  .motion-jump a:not(:last-child)::after { margin-left:8px; }
+}
+@media (max-width: 350px) {
+  .motion-jump { gap:0 5px; }
+  .motion-jump a { font-size:10px; letter-spacing:0; }
+  .motion-jump a:not(:last-child)::after { margin-left:5px; }
+}
