@@ -13,14 +13,13 @@
       "poster": "/video/social/inspiration.webp"
     },
     {
-      "id": "stas-kris",
-      "title": "Stas & Kris",
+      "id": "1178332104",
+      "title": "Birds",
       "category": "social-media",
       "aspect": "9:16",
       "duration": 12,
-      "source": "local",
-      "src": "/video/social/stas-kris.mp4",
-      "poster": "/video/social/stas-kris.webp"
+      "source": "vimeo",
+      "poster": "https://i.vimeocdn.com/video/2240374842-a9eac3d38dcbb0ca8145eaec34818279d13d31a902151260c0f393068e037ce4-d_1280?region=us"
     },
     {
       "id": "moving",
