@@ -3,7 +3,8 @@
     "id": "1258043144",
     "title": "Showreel",
     "aspect": "16:9",
-    "source": "vimeo"
+    "source": "vimeo",
+    "poster": "https://i.vimeocdn.com/video/2240368892-0f4b163369eb22a064b9b9899e9ae53e003ffcf9c97d582ceb1ee25cccf4550b-d_1280?region=us"
   },
   "featured": "1257073422",
   "projects": [
@@ -63,14 +64,6 @@
       "aspect": "16:9",
       "duration": 28,
       "poster": "https://i.vimeocdn.com/video/2240368892-0f4b163369eb22a064b9b9899e9ae53e003ffcf9c97d582ceb1ee25cccf4550b-d_1280?region=us"
-    },
-    {
-      "id": "1256853780",
-      "title": "Scared",
-      "category": "cinematic-films",
-      "aspect": "5:4",
-      "duration": 35,
-      "poster": "https://i.vimeocdn.com/video/2240000976-ddbed8bcb5b53ee16a47f037eae8846369760c51e9cbeecbb4c398d64c46436b-d_1280?region=us"
     },
     {
       "id": "U3cYi6eD2d4",
