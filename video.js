@@ -110,7 +110,20 @@
     projects = data.projects || [];
     const featured = data.showreel || projects.find(project => project.id === data.featured);
     if (featured) {
-      document.querySelector('#motion-hero').replaceChildren(card(featured,true));
+      const hero = document.querySelector('#motion-hero');
+      if (data.showreel && data.showreel.source === 'vimeo' && !data.showreel.poster) {
+        // Use Vimeo's own player and cover when no separate poster is supplied.
+        const player = document.createElement('iframe');
+        player.src = 'https://player.vimeo.com/video/' + encodeURIComponent(featured.id) + '?title=0&byline=0&portrait=0';
+        player.title = featured.title;
+        player.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        player.style.cssText = 'display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin-inline:auto;border:0';
+        hero.replaceChildren(player);
+      } else {
+        hero.replaceChildren(card(featured,true));
+      }
       document.querySelector('#feature-title').textContent = featured.title;
       if (data.showreel) document.querySelector('#showreel-status').hidden = true;
     }
