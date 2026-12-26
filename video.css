@@ -138,3 +138,52 @@
   .motion-grid-vertical > .motion-card { flex-basis:44%; }
   .motion-scroll-controls { display:none; }
 }
+
+/* Editorial portfolio hierarchy: one reel followed by individual projects. */
+.motion-content { padding-top:32px; }
+.motion-feature .motion-label,
+.motion-section h2.motion-label {
+  display:block;
+  margin:0 0 15px;
+  padding:0;
+  color:var(--bg);
+  font:500 13px/1.3 'Space Grotesk',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.motion-section h2.motion-label::after { content:none; }
+.motion-section { margin-top:52px; }
+#cinematic-films .motion-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px;
+  overflow:visible;
+  padding-bottom:0;
+}
+#cinematic-films .motion-thumb { clip-path:none; aspect-ratio:16/9; }
+#cinematic-films .motion-caption {
+  padding:12px 0 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font:400 18px/1.25 'Space Grotesk',sans-serif;
+  letter-spacing:.01em;
+}
+#cinematic-films .motion-caption span { font-size:12px; }
+.motion-hero .motion-play {
+  top:auto;
+  left:auto;
+  right:24px;
+  bottom:24px;
+  transform:none;
+  filter:drop-shadow(0 1px 5px #000b);
+}
+.motion-hero .motion-thumb:hover .motion-play { transform:scale(1.15); }
+@media(max-width:700px) {
+  .motion-content { padding-top:22px; }
+  .motion-section { margin-top:34px; }
+  .motion-feature .motion-label,
+  .motion-section h2.motion-label { margin-bottom:12px; font-size:12px; }
+  #cinematic-films .motion-grid { grid-template-columns:1fr; gap:22px; }
+  .motion-hero .motion-play { right:16px; bottom:16px; }
+}
