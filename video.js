@@ -70,7 +70,23 @@
       img.src = project.poster; img.alt = ''; img.loading = hero ? 'eager' : 'lazy'; img.decoding = 'async';
       const icon = document.createElement('span'); icon.className = 'motion-play'; icon.setAttribute('aria-hidden','true');
       button.append(img, icon);
-      button.addEventListener('click', () => play(project, button));
+      button.addEventListener('click', () => {
+        if (hero && project.source !== 'youtube' && project.source !== 'local') {
+          const frame = document.createElement('div');
+          frame.className = 'motion-thumb motion-vimeo-frame motion-hero-player';
+          const player = document.createElement('iframe');
+          player.src = 'https://player.vimeo.com/video/' + encodeURIComponent(project.id) + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
+          player.title = project.title;
+          player.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+          player.allowFullscreen = true;
+          player.referrerPolicy = 'strict-origin-when-cross-origin';
+          frame.append(player);
+          button.replaceWith(frame);
+          player.focus();
+        } else {
+          play(project, button);
+        }
+      });
       figure.append(button);
     }
     if (!hero) {
