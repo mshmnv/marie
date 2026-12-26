@@ -112,18 +112,6 @@
     if (featured) {
       const hero = document.querySelector('#motion-hero');
       hero.replaceChildren(card(featured,true));
-      if (data.showreel && data.showreel.source === 'vimeo') {
-        // Prefer the published Vimeo cover; retain the supplied poster if unavailable.
-        const img = hero.querySelector('img');
-        fetch('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent('https://vimeo.com/' + featured.id))
-          .then(response => { if (!response.ok) throw new Error('Cover unavailable'); return response.json(); })
-          .then(metadata => {
-            if (!metadata.thumbnail_url) return;
-            const cover = new Image();
-            cover.onload = () => { img.src = cover.src; };
-            cover.src = metadata.thumbnail_url;
-          }).catch(() => {});
-      }
       document.querySelector('#feature-title').textContent = featured.title;
       if (data.showreel) document.querySelector('#showreel-status').hidden = true;
     }
