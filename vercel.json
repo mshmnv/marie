@@ -8,6 +8,14 @@
     {
       "source": "/prices",
       "destination": "/pricing"
+    },
+    {
+      "source": "/photo/pricing",
+      "destination": "/pricing"
+    },
+    {
+      "source": "/video/pricing",
+      "destination": "/video-pricing"
     }
   ]
 }

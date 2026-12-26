@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MARIE — Съёмка</title>
   <link rel="icon" href="icons/favicon.png" type="image/png">
@@ -26,9 +27,9 @@
       <a href="/" class="nav-logo">MARIE</a>
     </div>
     <div class="nav-links">
-      <a href="/photo" data-i18n="nav.photo">PHOTOGRAPHY</a>
+      <a href="/photo" class="active" data-i18n="nav.photo">PHOTOGRAPHY</a>
       <a href="/video" data-i18n="nav.video">VIDEO</a>
-      <a href="/prices" class="active" data-i18n="nav.prices">PRICES</a>
+
       <a href="/about" data-i18n="nav.about">ABOUT</a>
       <div class="language-switcher" role="group" aria-label="Choose language">
         <button type="button" data-lang="en" aria-label="English">EN</button>
@@ -36,6 +37,10 @@
       </div>
     </div>
   </nav>
+<div class="service-nav" role="navigation" aria-label="Photography">
+  <a href="/photo" data-i18n="nav.portfolio">PORTFOLIO</a>
+  <a href="/photo/pricing" class="active" aria-current="page" data-i18n="nav.prices">PRICING</a>
+</div>
 
   <div class="pricing-wrap">
     <div class="pricing-hero">
