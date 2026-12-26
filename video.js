@@ -111,18 +111,18 @@
     const featured = data.showreel || projects.find(project => project.id === data.featured);
     if (featured) {
       const hero = document.querySelector('#motion-hero');
-      if (data.showreel && data.showreel.source === 'vimeo' && !data.showreel.poster) {
-        // Use Vimeo's own player and cover when no separate poster is supplied.
-        const player = document.createElement('iframe');
-        player.src = 'https://player.vimeo.com/video/' + encodeURIComponent(featured.id) + '?title=0&byline=0&portrait=0';
-        player.title = featured.title;
-        player.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-        player.allowFullscreen = true;
-        player.referrerPolicy = 'strict-origin-when-cross-origin';
-        player.style.cssText = 'display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin-inline:auto;border:0';
-        hero.replaceChildren(player);
-      } else {
-        hero.replaceChildren(card(featured,true));
+      hero.replaceChildren(card(featured,true));
+      if (data.showreel && data.showreel.source === 'vimeo') {
+        // Prefer the published Vimeo cover; retain the supplied poster if unavailable.
+        const img = hero.querySelector('img');
+        fetch('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent('https://vimeo.com/' + featured.id))
+          .then(response => { if (!response.ok) throw new Error('Cover unavailable'); return response.json(); })
+          .then(metadata => {
+            if (!metadata.thumbnail_url) return;
+            const cover = new Image();
+            cover.onload = () => { img.src = cover.src; };
+            cover.src = metadata.thumbnail_url;
+          }).catch(() => {});
       }
       document.querySelector('#feature-title').textContent = featured.title;
       if (data.showreel) document.querySelector('#showreel-status').hidden = true;
