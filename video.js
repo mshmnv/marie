@@ -48,16 +48,31 @@
   function card(project, hero=false) {
     const figure = document.createElement('figure');
     figure.className = 'motion-card' + (hero ? ' motion-hero' : '');
-    const button = document.createElement('button');
-    button.type = 'button'; button.className = 'motion-thumb';
-    button.dataset.title = project.title;
-    button.setAttribute('aria-label', (pack().play || 'Play') + ': ' + project.title);
-    const img = document.createElement('img');
-    img.src = project.poster; img.alt = ''; img.loading = hero ? 'eager' : 'lazy'; img.decoding = 'async';
-    const icon = document.createElement('span'); icon.className = 'motion-play'; icon.setAttribute('aria-hidden','true');
-    button.append(img, icon);
-    button.addEventListener('click', () => play(project, button));
-    figure.append(button);
+    const isInlineVimeo = !hero && project.category === 'cinematic-films' && project.source !== 'youtube' && project.source !== 'local';
+    if (isInlineVimeo) {
+      const frame = document.createElement('div');
+      frame.className = 'motion-thumb motion-vimeo-frame';
+      const player = document.createElement('iframe');
+      player.src = 'https://player.vimeo.com/video/' + encodeURIComponent(project.id) + '?title=0&byline=0&portrait=0&dnt=1';
+      player.title = project.title;
+      player.loading = 'lazy';
+      player.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.append(player);
+      figure.append(frame);
+    } else {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'motion-thumb';
+      button.dataset.title = project.title;
+      button.setAttribute('aria-label', (pack().play || 'Play') + ': ' + project.title);
+      const img = document.createElement('img');
+      img.src = project.poster; img.alt = ''; img.loading = hero ? 'eager' : 'lazy'; img.decoding = 'async';
+      const icon = document.createElement('span'); icon.className = 'motion-play'; icon.setAttribute('aria-hidden','true');
+      button.append(img, icon);
+      button.addEventListener('click', () => play(project, button));
+      figure.append(button);
+    }
     if (!hero) {
       const caption = document.createElement('figcaption');
       caption.className = 'motion-caption';
@@ -125,7 +140,7 @@
   }).catch(error => {console.error(error); document.querySelector('#motion-hero').textContent = 'Videos unavailable. Please try again later.';});
   window.SiteI18n?.onChange(() => {
     close.setAttribute('aria-label',pack().close || 'Close video');
-    document.querySelectorAll('.motion-thumb').forEach(button => button.setAttribute('aria-label',(pack().play || 'Play') + ': ' + button.dataset.title));
+    document.querySelectorAll('button.motion-thumb').forEach(button => button.setAttribute('aria-label',(pack().play || 'Play') + ': ' + button.dataset.title));
   });
   document.addEventListener('scroll', () => document.querySelector('#main-nav').classList.toggle('scrolled',window.scrollY > 30),{passive:true});
 })();

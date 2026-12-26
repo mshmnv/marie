@@ -187,3 +187,7 @@
   #cinematic-films .motion-grid { grid-template-columns:1fr; gap:22px; }
   .motion-hero .motion-play { right:16px; bottom:16px; }
 }
+
+/* Selected films play directly on the page, without altering the showreel. */
+#cinematic-films .motion-vimeo-frame { cursor:default; background:#080808; }
+.motion-vimeo-frame iframe { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
