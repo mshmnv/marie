@@ -1,5 +1,10 @@
 {
-  "showreel": null,
+  "showreel": {
+    "id": "1258043144",
+    "title": "Showreel",
+    "aspect": "16:9",
+    "source": "vimeo"
+  },
   "featured": "1257073422",
   "projects": [
     {
