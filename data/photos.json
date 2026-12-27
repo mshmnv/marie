@@ -24,12 +24,6 @@
     "height": 1350
   },
   {
-    "src": "./11_2026_stylish/optimized/DSC01745.webp",
-    "shoot": "stylish",
-    "width": 1080,
-    "height": 1350
-  },
-  {
     "src": "./11_2026_stylish/optimized/SCRL0007.webp",
     "shoot": "stylish",
     "width": 1440,
@@ -66,12 +60,6 @@
     "height": 1350
   },
   {
-    "src": "./8_2026_mk_rose/optimized/DSC00674.webp",
-    "shoot": "mk-roses",
-    "width": 1080,
-    "height": 1350
-  },
-  {
     "src": "./8_2026_mk_rose/optimized/DSC00701.webp",
     "shoot": "mk-roses",
     "width": 1080,
@@ -94,12 +82,6 @@
     "shoot": "ballet",
     "width": 1080,
     "height": 1350
-  },
-  {
-    "src": "./8_2026_ballet/optimized/DSC09457.webp",
-    "shoot": "ballet",
-    "width": 1080,
-    "height": 1440
   },
   {
     "src": "./8_2026_ballet/optimized/DSC09785.webp",
@@ -151,12 +133,6 @@
   },
   {
     "src": "./12_2026_feathers/optimized/feather_03.webp",
-    "shoot": "feathers",
-    "width": 1080,
-    "height": 1350
-  },
-  {
-    "src": "./12_2026_feathers/optimized/feather_04.webp",
     "shoot": "feathers",
     "width": 1080,
     "height": 1350

@@ -1,0 +1,213 @@
+.video-page { background-color:var(--bg); color:var(--black); cursor:auto; }
+.video-page a,.video-page button {cursor:pointer;}
+.video-page #main-nav {border-bottom-color:transparent;}
+.video-page #main-nav.scrolled {border-bottom-color:var(--red);}
+.video-page .nav-logo,.video-page .nav-links a {color:var(--black);}
+.video-page .nav-logo {filter:blur(2.5px);}
+.video-page .nav-logo:hover,.video-page .nav-logo:focus-visible {filter:blur(0);}
+.video-page .nav-sub {color:#999;}
+.video-page .nav-links a.active,.video-page .nav-links a:hover {color:var(--red);}
+.video-page .language-switcher {border-left-color:rgba(0,0,0,0.18);}
+.video-page .language-switcher button {color:#777;}
+.video-page .language-switcher button[aria-pressed=true],.video-page .language-switcher button:hover {color:var(--red);}
+.motion-content {max-width:1600px; margin:auto; padding:42px 3.5% 68px;}
+.motion-heading {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.motion-feature {width:100%;}
+.motion-feature-caption {display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:12px; font-size:11px; color:#bfbab3; text-transform:uppercase; letter-spacing:.11em;}
+#feature-title {font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:.1em; color:var(--bg);}
+.motion-jump {display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:14px 24px; padding:32px 0 12px;}
+.motion-jump a {font:400 clamp(15px,1.8vw,22px)/1.2 'Bebas Neue',sans-serif; letter-spacing:.12em; color:var(--bg); text-decoration:none;}
+.motion-jump a:not(:last-child)::after {content:'/'; color:var(--red); display:inline-block; margin-left:24px;}
+.motion-jump a:hover,.motion-jump a:focus-visible {color:var(--red);}
+.motion-section {margin-top:42px; scroll-margin-top:135px;}
+.motion-section h2 {font:400 clamp(36px,5vw,67px)/.92 'Bebas Neue',sans-serif; letter-spacing:.015em; margin-bottom:22px;}
+.motion-section h2 span {display:inline-block;filter:blur(1.8px);transition:filter .3s ease;}
+.motion-section h2:hover span {filter:blur(0);}
+.motion-section h2::after {content:''; display:block; height:3px; width:65px; background:var(--red); margin-top:8px;}
+.motion-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 0; align-items:start;}
+.motion-grid-vertical {grid-template-columns:repeat(4,minmax(0,1fr));}
+.motion-card {min-width:0; margin:0; position:relative;}
+.motion-thumb {display:block; position:relative; width:100%; overflow:hidden; padding:0; border:0; background:#181818; aspect-ratio:16/9; color:var(--bg); clip-path:polygon(5% 0,100% 0,95% 100%,0 100%); cursor:pointer;}
+.motion-grid-vertical .motion-thumb {aspect-ratio:9/16; clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);}
+.motion-hero .motion-thumb {aspect-ratio:16/9; clip-path:none;}
+.motion-thumb img {height:100%; width:100%; object-fit:cover; display:block; transition:transform .45s ease,filter .25s ease;}
+.motion-thumb:hover img {transform:scale(1.045); filter:brightness(.85);}
+.motion-thumb:focus-visible {outline:3px solid var(--red); outline-offset:-5px;}
+.motion-play {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:0; height:0; border-top:13px solid transparent; border-bottom:13px solid transparent; border-left:22px solid var(--red); filter:drop-shadow(0 1px 5px #0005); transition:transform .2s;}
+.motion-thumb:hover .motion-play {transform:translate(-50%,-50%) scale(1.2);}
+.motion-caption {display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; padding:10px 5% 0; font:400 20px/1.1 'Bebas Neue',sans-serif; letter-spacing:.07em;}
+.motion-caption span {font:400 10px 'Space Grotesk',sans-serif; color:#bfbab3; letter-spacing:.06em;}
+.motion-empty {border-top:1px solid #333; padding:24px 0; color:#aaa; font-size:14px;}
+.video-page .cta-section {margin-top:0; border-top:1px solid #2a2a2a;}
+.video-page .cta-section .cta-big,
+.video-page .cta-section:hover .cta-big {filter:blur(3px); transition:none;}
+.motion-dialog {position:fixed; margin:auto; inset:0; width:min(94vw,1100px); max-width:none; max-height:96vh; border:0; padding:38px 0 10px; background:transparent; color:var(--bg); overflow:visible;}
+.motion-dialog::backdrop {background:rgba(0,0,0,.96);}
+.dialog-frame {width:100%; max-height:80vh; aspect-ratio:16/9; margin:auto;}
+.motion-dialog.vertical .dialog-frame {width:min(90vw,45vh); aspect-ratio:9/16;}
+.dialog-frame iframe {width:100%; height:100%; border:0; display:block;}
+.motion-close {position:absolute; top:0; right:0; background:none; border:0; color:var(--bg); font-size:32px; line-height:1; cursor:pointer;}
+.motion-external {display:block; text-align:center; color:var(--bg); text-decoration:none; font-size:12px; margin-top:12px;}
+.motion-external:hover {color:var(--red);}
+@media(max-width:700px){.motion-content{padding:28px 4% 44px}.motion-jump{gap:10px 14px;padding-top:24px}.motion-jump a:not(:last-child)::after{margin-left:14px}.motion-grid-vertical{grid-template-columns:repeat(2,minmax(0,1fr))}.motion-grid{row-gap:20px}.motion-grid:not(.motion-grid-vertical){grid-template-columns:1fr}.motion-section{scroll-margin-top:150px;margin-top:30px}.motion-thumb{clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}.motion-grid-vertical .motion-thumb{clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}.motion-feature-caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.motion-thumb img,.motion-play{transition:none}html{scroll-behavior:auto}}
+
+/* Widescreen featured preview on desktop; playback retains original ratio. */
+@media (min-width: 901px) {
+  .motion-feature { width: 100%; max-width: none; margin-inline: auto; }
+  .motion-hero .motion-thumb { aspect-ratio: 2.65 / 1; }
+  .motion-hero .motion-thumb img { object-position: center; }
+}
+
+/* Native reels: play only when opened; retain original aspect ratio. */
+.dialog-frame video { width:100%; height:100%; display:block; object-fit:contain; background:#000; }
+.motion-dialog [hidden] { display:none !important; }
+@media (min-width: 901px) { .motion-grid-vertical { grid-template-columns:repeat(5,minmax(0,1fr)); row-gap:20px; } }
+
+/* Compact one-line category navigation on mobile and clean featured preview. */
+.motion-feature-caption { display:none; }
+@media (max-width: 700px) {
+  .motion-jump { flex-wrap:nowrap; gap:0 8px; justify-content:center; }
+  .motion-jump a { font-size:clamp(10px, 3.05vw, 15px); letter-spacing:.04em; white-space:nowrap; }
+  .motion-jump a:not(:last-child)::after { margin-left:8px; }
+}
+@media (max-width: 350px) {
+  .motion-jump { gap:0 5px; }
+  .motion-jump a { font-size:10px; letter-spacing:0; }
+  .motion-jump a:not(:last-child)::after { margin-left:5px; }
+}
+
+
+/* Single-row galleries; native swipe/trackpad and desktop arrow controls. */
+.motion-section { position:relative; min-width:0; }
+.motion-grid {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  gap:0;
+  width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  scrollbar-color:#555 transparent;
+  padding-bottom:12px;
+}
+.motion-grid > .motion-card {
+  flex:0 0 50%;
+  min-width:0;
+  scroll-snap-align:start;
+}
+.motion-grid-vertical > .motion-card { flex-basis:23%; }
+#youtube-lifestyle .motion-grid > .motion-card { flex-basis:36%; }
+.motion-scroll-controls {
+  position:absolute;
+  right:0;
+  top:0;
+  display:flex;
+  gap:4px;
+  align-items:center;
+}
+.motion-scroll-controls[hidden] { display:none; }
+.motion-scroll-controls button {
+  border:0;
+  padding:0;
+  background:transparent;
+  color:var(--bg);
+  width:42px;
+  height:42px;
+  font:400 22px/1 'Space Grotesk',sans-serif;
+  display:grid;
+  place-items:center;
+  transition:color .2s ease;
+}
+.motion-scroll-controls button:hover:not(:disabled),
+.motion-scroll-controls button:focus-visible { color:var(--red); }
+.motion-scroll-controls button:focus-visible { outline:1px solid var(--red); outline-offset:-4px; }
+.motion-scroll-controls button:disabled { opacity:.25; cursor:default; }
+@media (prefers-reduced-motion:reduce) {
+  .motion-scroll-controls button { transition:none; }
+}
+@media (min-width:701px) {
+  .motion-section:has(.motion-scroll-controls:not([hidden])) h2 { padding-right:110px; }
+}
+@media (max-width:700px) {
+  .motion-grid > .motion-card,
+  #youtube-lifestyle .motion-grid > .motion-card { flex-basis:85%; }
+  .motion-grid-vertical > .motion-card { flex-basis:44%; }
+  .motion-scroll-controls { display:none; }
+}
+
+/* Editorial portfolio hierarchy: one reel followed by individual projects. */
+.motion-content { padding-top:32px; }
+.motion-feature .motion-label,
+.motion-section h2.motion-label {
+  display:block;
+  margin:0 0 15px;
+  padding:0;
+  color:var(--bg);
+  font:500 13px/1.3 'Space Grotesk',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.motion-section h2.motion-label::after { content:none; }
+.motion-section { margin-top:52px; }
+#cinematic-films .motion-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px;
+  overflow:visible;
+  padding-bottom:0;
+}
+#cinematic-films .motion-thumb { clip-path:none; aspect-ratio:16/9; }
+#cinematic-films .motion-caption {
+  padding:12px 0 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font:400 18px/1.25 'Space Grotesk',sans-serif;
+  letter-spacing:.01em;
+}
+#cinematic-films .motion-caption span { font-size:12px; }
+.motion-hero .motion-play {
+  top:auto;
+  left:auto;
+  right:24px;
+  bottom:24px;
+  transform:none;
+  filter:drop-shadow(0 1px 5px #000b);
+}
+.motion-hero .motion-thumb:hover .motion-play { transform:scale(1.15); }
+@media(max-width:700px) {
+  .motion-content { padding-top:22px; }
+  .motion-section { margin-top:34px; }
+  .motion-feature .motion-label,
+  .motion-section h2.motion-label { margin-bottom:12px; font-size:12px; }
+  #cinematic-films .motion-grid { grid-template-columns:1fr; gap:22px; }
+  .motion-hero .motion-play { right:16px; bottom:16px; }
+}
+
+/* Selected films play directly on the page, without altering the showreel. */
+#cinematic-films .motion-vimeo-frame { cursor:default; background:#080808; }
+.motion-vimeo-frame iframe { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
+
+/* Keep the high-resolution showreel poster until play, then play in place. */
+.motion-hero .motion-hero-player {
+  aspect-ratio:16/9;
+  width:100%;
+  max-width:1100px;
+  margin-inline:auto;
+  cursor:default;
+  clip-path:none;
+  background:#080808;
+}
+
+/* Light editorial theme, matching photography. Players and the footer retain black surfaces. */
+.video-page .service-nav a {color:var(--black);}
+.video-page .service-nav a.active,.video-page .service-nav a:hover,.video-page .service-nav a:focus-visible {color:var(--red);}
+.motion-feature .motion-label,.motion-section h2.motion-label,.motion-jump a,#feature-title,.motion-scroll-controls button {color:var(--black);}
+.motion-jump a:hover,.motion-scroll-controls button:hover:not(:disabled),.motion-scroll-controls button:focus-visible {color:var(--red);}
+.motion-caption span,.motion-feature-caption {color:#666;}
+.motion-empty {border-top-color:rgba(0,0,0,.1);color:#666;}
+.motion-grid {scrollbar-color:#aaa transparent;}

@@ -1,0 +1,109 @@
+{
+  "showreel": {
+    "id": "1258043144",
+    "title": "Showreel",
+    "aspect": "16:9",
+    "source": "vimeo",
+    "poster": "/video/showreel-cover.jpg"
+  },
+  "featured": "1257073422",
+  "projects": [
+    {
+      "id": "inspiration",
+      "title": "Inspiration",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 35,
+      "source": "local",
+      "src": "/video/social/inspiration.mp4",
+      "poster": "/video/social/inspiration.webp"
+    },
+    {
+      "id": "1178332104",
+      "title": "Birds",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 12,
+      "source": "vimeo",
+      "poster": "https://i.vimeocdn.com/video/2240375906-f8ec874358ece79f8a80d1392faf1c7a16230eb6286061e1b33d2a254ae83e93-d_1280?region=us"
+    },
+    {
+      "id": "moving",
+      "title": "Moving",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 49,
+      "source": "local",
+      "src": "/video/social/moving.mp4",
+      "poster": "/video/social/moving.webp"
+    },
+    {
+      "id": "bali",
+      "title": "About Bali",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 28,
+      "source": "local",
+      "src": "/video/social/bali.mp4",
+      "poster": "/video/social/bali.webp"
+    },
+    {
+      "id": "my-story",
+      "title": "My Story",
+      "category": "social-media",
+      "aspect": "9:16",
+      "duration": 43,
+      "source": "local",
+      "src": "/video/social/my-story.mp4",
+      "poster": "/video/social/my-story.webp"
+    },
+    {
+      "id": "1258142677",
+      "title": "Office",
+      "category": "cinematic-films",
+      "aspect": "16:9",
+      "duration": 29,
+      "source": "vimeo"
+    },
+    {
+      "id": "1257073422",
+      "title": "Escape",
+      "category": "cinematic-films",
+      "aspect": "16:9",
+      "duration": 28,
+      "poster": "https://i.vimeocdn.com/video/2240368892-0f4b163369eb22a064b9b9899e9ae53e003ffcf9c97d582ceb1ee25cccf4550b-d_1280?region=us"
+    },
+    {
+      "id": "U3cYi6eD2d4",
+      "title": "USA II — Sequoias & Death Valley",
+      "category": "youtube-lifestyle",
+      "aspect": "16:9",
+      "source": "youtube",
+      "poster": "https://i.ytimg.com/vi/U3cYi6eD2d4/maxresdefault.jpg"
+    },
+    {
+      "id": "yDeuv2fmcaY",
+      "title": "Thailand — Three Places to Stay",
+      "category": "youtube-lifestyle",
+      "aspect": "16:9",
+      "source": "youtube",
+      "poster": "https://i.ytimg.com/vi/yDeuv2fmcaY/maxresdefault.jpg"
+    },
+    {
+      "id": "025baNWqcTw",
+      "title": "USA III — California Road Trip",
+      "category": "youtube-lifestyle",
+      "aspect": "16:9",
+      "source": "youtube",
+      "poster": "https://i.ytimg.com/vi/025baNWqcTw/maxresdefault.jpg"
+    },
+    {
+      "id": "cFIThFs7nCQ",
+      "title": "Bali — Our Second Trip",
+      "category": "youtube-lifestyle",
+      "aspect": "16:9",
+      "source": "youtube",
+      "poster": "https://i.ytimg.com/vi/cFIThFs7nCQ/maxresdefault.jpg"
+    }
+  ]
+}

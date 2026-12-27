@@ -598,3 +598,23 @@ nav.scrolled {
   #lb-prev, #lb-next { font-size: 22px; padding: 28px 12px; }
   #lb-img { max-width: 96vw; max-height: 86vh; }
 }
+
+/* Shared navigation: four sections, including on narrow screens. */
+@media (max-width: 620px) {
+  #main-nav { flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 14px 5% 10px; }
+  #main-nav .nav-left { flex: 0 0 100%; }
+  #main-nav .nav-links { width: 100%; flex: 1 1 100%; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+  #main-nav .nav-links > a { display: inline-flex; align-items: center; min-height: 32px; font-size: 9px; }
+  #main-nav .language-switcher { padding-left: 4px; }
+  #main-nav .language-switcher button { min-width: 25px; min-height: 32px; }
+}
+
+
+/* Contextual portfolio and pricing links, sharing the existing visual language. */
+.service-nav { display:flex; justify-content:flex-end; align-items:center; gap:28px; padding:10px 5% 13px; white-space:nowrap; }
+.service-nav a { position:relative; font:500 10px/1.5 'Space Grotesk',sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--black); text-decoration:none; padding:5px 0; }
+.service-nav a.active,.service-nav a:hover,.service-nav a:focus-visible { color:var(--red); }
+.service-nav a.active::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1.5px; background:var(--red); }
+.video-page .service-nav a { color:var(--bg); }
+.video-page .service-nav a.active,.video-page .service-nav a:hover,.video-page .service-nav a:focus-visible { color:var(--red); }
+@media(max-width:620px){.service-nav{padding:4px 5% 12px;gap:22px}.service-nav a{font-size:10px;letter-spacing:.13em;min-height:32px;display:inline-flex;align-items:center}}
