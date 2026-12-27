@@ -1,14 +1,14 @@
-.video-page { background-color:#080808; color:var(--bg); cursor:auto; }
+.video-page { background-color:var(--bg); color:var(--black); cursor:auto; }
 .video-page a,.video-page button {cursor:pointer;}
-.video-page #main-nav {background-color:#080808; background-image:none; border-bottom-color:transparent;}
+.video-page #main-nav {border-bottom-color:transparent;}
 .video-page #main-nav.scrolled {border-bottom-color:var(--red);}
-.video-page .nav-logo,.video-page .nav-links a {color:var(--bg);}
+.video-page .nav-logo,.video-page .nav-links a {color:var(--black);}
 .video-page .nav-logo {filter:blur(2.5px);}
 .video-page .nav-logo:hover,.video-page .nav-logo:focus-visible {filter:blur(0);}
-.video-page .nav-sub {color:#b4b1ac;}
+.video-page .nav-sub {color:#999;}
 .video-page .nav-links a.active,.video-page .nav-links a:hover {color:var(--red);}
-.video-page .language-switcher {border-left-color:#494949;}
-.video-page .language-switcher button {color:#aaa;}
+.video-page .language-switcher {border-left-color:rgba(0,0,0,0.18);}
+.video-page .language-switcher button {color:#777;}
 .video-page .language-switcher button[aria-pressed=true],.video-page .language-switcher button:hover {color:var(--red);}
 .motion-content {max-width:1600px; margin:auto; padding:42px 3.5% 68px;}
 .motion-heading {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
@@ -202,3 +202,12 @@
   clip-path:none;
   background:#080808;
 }
+
+/* Light editorial theme, matching photography. Players and the footer retain black surfaces. */
+.video-page .service-nav a {color:var(--black);}
+.video-page .service-nav a.active,.video-page .service-nav a:hover,.video-page .service-nav a:focus-visible {color:var(--red);}
+.motion-feature .motion-label,.motion-section h2.motion-label,.motion-jump a,#feature-title,.motion-scroll-controls button {color:var(--black);}
+.motion-jump a:hover,.motion-scroll-controls button:hover:not(:disabled),.motion-scroll-controls button:focus-visible {color:var(--red);}
+.motion-caption span,.motion-feature-caption {color:#666;}
+.motion-empty {border-top-color:rgba(0,0,0,.1);color:#666;}
+.motion-grid {scrollbar-color:#aaa transparent;}
